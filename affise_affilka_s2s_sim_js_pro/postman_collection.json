@@ -1,0 +1,45 @@
+{
+    "info": {
+      "name": "Affise ↔ Affilka S2S Sim",
+      "_postman_id": "demo-123",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Click → Tracker → Partner",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:5000/click?partner_url=http://localhost:5001/track&sub6=test123"
+        }
+      },
+      {
+        "name": "Check Partner Clicks",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:5001/debug/clicks"
+        }
+      },
+      {
+        "name": "Deterministic Conversion",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:5001/convert/deterministic?clickid=<clickid>"
+        }
+      },
+      {
+        "name": "Probabilistic Conversion",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:5001/convert/probabilistic?sub3=<clickid>&ip=1.1.1.1&ua=TestUA&event_type=conversion"
+        }
+      },
+      {
+        "name": "Check Tracker Conversions",
+        "request": {
+          "method": "GET",
+          "url": "http://localhost:5000/debug/conversions"
+        }
+      }
+    ]
+  }
+  
